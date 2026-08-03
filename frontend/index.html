@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Purchase Prediction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="app-container">
+        <header class="app-header">
+            <h1>Purchase Intent Predictor</h1>
+            <p>Adjust session parameters to see real-time purchase probability.</p>
+        </header>
+
+        <div class="content-wrapper">
+            <!-- Left Side: Controls -->
+            <section class="controls-section glass-panel">
+                <h2>Session Parameters</h2>
+                <form id="prediction-form">
+                    
+                    <div class="input-group">
+                        <label for="ProductRelated">
+                            <div>Product Pages Viewed <span class="tooltip-text">The number of product-related web pages the user visited during this session. High numbers indicate strong browsing intent.</span></div>
+                            <span id="val-ProductRelated">50</span>
+                        </label>
+                        <input type="range" id="ProductRelated" name="ProductRelated" min="0" max="200" value="50">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="ProductRelated_Duration">
+                            <div>Duration on Product Pages (s) <span class="tooltip-text">Total time spent viewing product pages in seconds. Higher duration usually correlates with higher purchase probability.</span></div>
+                            <span id="val-ProductRelated_Duration">1200</span>
+                        </label>
+                        <input type="range" id="ProductRelated_Duration" name="ProductRelated_Duration" min="0" max="10000" step="10" value="1200">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="PageValues">
+                            <div>Average Page Value <span class="tooltip-text">The average value of a web page that the user visited. Derived from Google Analytics, this is the strongest predictor of purchase intent.</span></div>
+                            <span id="val-PageValues">10.5</span>
+                        </label>
+                        <input type="range" id="PageValues" name="PageValues" min="0" max="100" step="0.5" value="10.5">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="BounceRates">
+                            <div>Bounce Rate <span class="tooltip-text">Percentage of visitors who enter the site and leave without viewing any other pages. High bounce rates strongly decrease purchase intent.</span></div>
+                            <span id="val-BounceRates">0.02</span>
+                        </label>
+                        <input type="range" id="BounceRates" name="BounceRates" min="0" max="0.2" step="0.01" value="0.02">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="ExitRates">
+                            <div>Exit Rate <span class="tooltip-text">Percentage of pageviews that were the last in the session. Like bounce rate, higher values generally mean lower purchase probability.</span></div>
+                            <span id="val-ExitRates">0.05</span>
+                        </label>
+                        <input type="range" id="ExitRates" name="ExitRates" min="0" max="0.2" step="0.01" value="0.05">
+                    </div>
+
+                    <div class="input-row">
+                        <div class="input-group half">
+                            <label for="VisitorType_encoded">
+                                <div>Visitor Type <span class="tooltip-text">Returning visitors often have higher conversion rates than first-time (new) visitors.</span></div>
+                            </label>
+                            <select id="VisitorType_encoded" name="VisitorType_encoded">
+                                <option value="1">Returning_Visitor</option>
+                                <option value="0">New_Visitor</option>
+                                <option value="2">Other</option>
+                            </select>
+                        </div>
+                        <div class="input-group half">
+                            <label for="Weekend">
+                                <div>Is Weekend? <span class="tooltip-text">Whether the browsing session occurred on a weekend, which can slightly alter buying patterns.</span></div>
+                            </label>
+                            <select id="Weekend" name="Weekend">
+                                <option value="0">No (Weekday)</option>
+                                <option value="1">Yes (Weekend)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- Right Side: Prediction Result -->
+            <section class="prediction-section">
+                <div class="prediction-card glass-panel" id="prediction-card">
+                    <h2>Prediction Result</h2>
+                    <div class="gauge-container">
+                        <svg viewBox="0 0 100 50" class="gauge">
+                            <path class="gauge-bg" d="M 10,50 A 40,40 0 0,1 90,50" />
+                            <path class="gauge-fill" id="gauge-fill" d="M 10,50 A 40,40 0 0,1 90,50" />
+                        </svg>
+                        <div class="gauge-text">
+                            <span id="prob-value">--%</span>
+                            <span class="prob-label">Probability</span>
+                        </div>
+                    </div>
+                    
+                    <div class="result-badge" id="result-badge">
+                        Awaiting Input...
+                    </div>
+                    
+                    <p class="confidence-text" id="confidence-text">
+                        Confidence: --%
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
